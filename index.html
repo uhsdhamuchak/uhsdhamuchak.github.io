@@ -221,10 +221,10 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["board","Bihar Board Forms",[["BSEB_10th_Registration_2028","10th Registration","Session 2027-28",38,0,"10th Registration मैट्रिक परीक्षा 2028 के पंजीयन का फॉर्म, सत्र 2027-28","reg10"],
 ["BSEB_11th_Registration_Arts_2026-28","11th Registration Arts","Session 2026-28",39,0,"11th Registration Arts इंटर कला के पंजीयन का फॉर्म, सत्र 2026-28","rega"],
 ["BSEB_11th_Registration_Science_2026-28","11th Registration Science","Session 2026-28",40,0,"11th Registration Science इंटर विज्ञान के पंजीयन का फॉर्म, सत्र 2026-28","regs"],
-["BSEB_10th_Exam_Form","10th Exam Form","Exam 2026",41,0,"10th Exam Form मैट्रिक वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
-["BSEB_12th_Exam_Form_Arts","12th Exam Form Arts","Exam 2026",42,0,"12th Exam Form Arts इंटर कला वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
-["BSEB_12th_Exam_Form_Science","12th Exam Form Science","Exam 2026",43,0,"12th Exam Form Science इंटर विज्ञान वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
-["BSEB_10th_Compartment_Form","10th Compartment Form","Exam 2025, Ex and Betterment",44,0,"10th Compartment Form कंपार्टमेंट, बेटरमेंट और पूर्ववर्ती छात्रों का मैट्रिक परीक्षा फॉर्म, 2025"]],"#b81f56"],
+["BSEB_10th_Exam_Form","10th Exam Form","Exam 2026",41,0,"10th Exam Form मैट्रिक वार्षिक परीक्षा 2026 में बैठने का फॉर्म","ex10"],
+["BSEB_12th_Exam_Form_Arts","12th Exam Form Arts","Exam 2026",42,0,"12th Exam Form Arts इंटर कला वार्षिक परीक्षा 2026 में बैठने का फॉर्म","exa"],
+["BSEB_12th_Exam_Form_Science","12th Exam Form Science","Exam 2026",43,0,"12th Exam Form Science इंटर विज्ञान वार्षिक परीक्षा 2026 में बैठने का फॉर्म","exs"],
+["BSEB_10th_Compartment_Form","10th Compartment Form","Exam 2025, Ex and Betterment",44,0,"10th Compartment Form कंपार्टमेंट, बेटरमेंट और पूर्ववर्ती छात्रों का मैट्रिक परीक्षा फॉर्म, 2025","excp"]],"#b81f56"],
 ["marks","Exam & Marks",[["Marksheet_10th_Praptank_Panji","10th Marks Register","Sent-up exam marks",45,1,"10th प्राप्तांक पंजी मैट्रिक Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
 ["Marksheet_12th_Arts_Praptank_Panji","12th Arts Marks Register","Sent-up exam marks",46,1,"12th Arts प्राप्तांक पंजी इंटर कला Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
 ["Marksheet_12th_Science_Praptank_Panji","12th Science Marks Register","Sent-up exam marks",47,1,"12th Science प्राप्तांक पंजी इंटर विज्ञान Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
@@ -267,8 +267,8 @@ const give=async(filename,data)=>{
   else{const l=E('a',{href:URL.createObjectURL(data),download:filename});(W.open?W:document.body).append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),60000);say('Download started')}};
 /* Yearly forms: a new academic year starts on 1 April, and the right session is picked from the date. */
 const Y0=2026,Y1=2035,yearNow=()=>{const n=new Date();return Math.min(Y1,Math.max(Y0,n.getFullYear()-(n.getMonth()<3?1:0)))};
-const sess=(k,a)=>{const d=n=>String(n%100).padStart(2,'0');return k==='reg10'?`${a+1}-${d(a+2)}`:/^(adma|adms|rega|regs)$/.test(k)?`${a}-${d(a+2)}`:`${a}-${d(a+1)}`};
-const badge=(k,a)=>k==='reg10'?'Exam '+(a+2):'Session '+sess(k,a);
+const sess=(k,a)=>{const d=n=>String(n%100).padStart(2,'0');return /^(exa|exs)$/.test(k)?`${a-1}-${d(a+1)}`:k==='reg10'?`${a+1}-${d(a+2)}`:/^(adma|adms|rega|regs)$/.test(k)?`${a}-${d(a+2)}`:`${a}-${d(a+1)}`};
+const exam=(k,a)=>k==='reg10'?a+2:k[0]==='e'?a+1:0,badge=(k,a)=>exam(k,a)?'Exam '+exam(k,a):'Session '+sess(k,a);
 let year=yearNow();
 const btn=(id,f,ext,t,ky)=>{
   const a=E('button',{type:'button',className:'dl '+(ext==='pdf'?'p':'x'),type:'button'},ext==='pdf'?'Download PDF':'Download Excel');
@@ -283,7 +283,7 @@ const btn=(id,f,ext,t,ky)=>{
   return a};
 let shown='';
 const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(ky&&!keep)year=yearNow();const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky?`${t} (${badge(ky,now)})`:t;
-  $('dy').hidden=!ky;if(ky){$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(ky==='reg10'?`${sess(ky,Y0+i)} (Exam ${Y0+i+2})`:sess(ky,Y0+i),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;open(id,it,true)}}
+  $('dy').hidden=!ky;if(ky){$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(sess(ky,Y0+i)+(exam(ky,Y0+i)?` (Exam ${exam(ky,Y0+i)})`:''),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;open(id,it,true)}}
   $('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t,ky),btn(id,f,'pdf',t,ky));if(!d.open)d.showModal();$('dp').scrollTop=0;
   try{const p=ky?(await pack(`y/${now}-${ky}`)).v:(await pack('p-'+id))[f];if(shown===tag)$('dp').replaceChildren(...p.map((x,i)=>E('img',{src:URL.createObjectURL(blob(x,'webp')),alt:`${t}, page ${i+1}`})))}
   catch(_){if(shown===tag)$('dp').firstChild.textContent='Page did not open. Close and try again.'}};
