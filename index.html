@@ -106,7 +106,7 @@ dialog::backdrop{background:#050a1ecc}
 #msg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20;background:#0a1230;color:#fff;border:1px solid #ffffff33;border-radius:3px;padding:9px 18px;width:max-content;max-width:92vw}
 </style>
 <footer><p class="pr">Presented by UHS DHAMUCHAK</p><p>RAJAULI, NAWADA (BIHAR)</p><p>Education Department, Govt. of Bihar</p><p class="cr">Website Created &amp; Managed by: Ankush Sir</p></footer>
-<dialog id="d" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pg" id="dp"></div><div class="df" id="df"></div></dialog>
+<dialog id="d" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pw"><div class="ys" id="dy" hidden><label for="ys">Session</label><select id="ys"></select></div><div class="pg" id="dp"></div></div><div class="df" id="df"></div></dialog>
 <style>
 @font-face{font-family:LF;font-weight:400;src:url(font/devanagari-400.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:LF;font-weight:700;src:url(font/devanagari-700.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
@@ -163,6 +163,9 @@ h2{--a:color-mix(in srgb,var(--c) 72%,#fff);--z:color-mix(in srgb,var(--c) 88%,#
 .live b,.live small{text-shadow:0 1px 3px #0009}.live>svg{width:52px;height:52px;padding:10px;border-radius:13px;color:#fff;background:linear-gradient(145deg,#ffffff73,#ffffff1f);box-shadow:inset 0 1px 1px #ffffffd0,0 5px 10px #00000047}
 .live i{border-radius:9px;background:linear-gradient(#fff0b8,#ffc62e 52%,#f0a500);box-shadow:inset 0 1px 1px #fff,0 4px 0 #a86a00,0 10px 16px #0005}
 .dl{min-height:52px;font-size:15px;font-weight:600;text-shadow:0 1px 2px #0008}.dl.x{--a:#1fae5f;--z:#0a5c33;background:linear-gradient(170deg,#1c9a54,#0a5c33)}.dl.p{--a:#ee4a4d;--z:#8f1220;background:linear-gradient(170deg,#d93438,#8f1220)}
+.pw{display:flex;flex-direction:column;overflow:hidden}.pg{flex:1}.ys{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px;background:linear-gradient(100deg,#ec2f7b,#8427d6 52%,#1f55f0);color:#fff;font-weight:600}.ys[hidden]{display:none}
+.ys select{min-height:42px;padding:4px 12px;border:0;border-radius:8px;background:#fff;color:#111a35;font-weight:600;font-size:16px;text-align:center;box-shadow:inset 0 -2px 4px #0002,0 3px 8px #0004}
+.yb{display:block;width:max-content;margin:4px auto 0;padding:2px 10px;border-radius:6px;background:linear-gradient(#fff0b8,#ffc62e 60%,#f0a500);color:#2b1650;font-size:12.5px;font-weight:600;text-shadow:none}
 .df{gap:14px;padding:12px 14px 18px}
 .gb{border-radius:14px}#u,#q{border-radius:10px}
 .fb{border-radius:11px;border-color:var(--k);box-shadow:0 4px 0 color-mix(in srgb,var(--k) 62%,#000),0 10px 18px color-mix(in srgb,var(--k) 30%,transparent)}
@@ -201,10 +204,10 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["Form_16_Part_A_B","Form 16","TDS, Part A and Part B",22,0,"Form 16 वेतन से कटे TDS का प्रमाण पत्र, Part A और Part B"],
 ["Arrear_Statement","Arrear Statement","Pending salary calculation",23,1,"Arrear Statement बकाया वेतन का हिसाब: मिलना था, मिला और अंतर की राशि"],
 ["Census_2027_Bank_Details","Census 2027 Bank Details","Supervisor and enumerator",24,1,"जनगणना 2027 बैंक विवरण जनगणना में लगे पर्यवेक्षक और प्रगणक के बैंक खाते का विवरण"]],"#0b7a6b"],
-["student","Admission & Students",[["Admission_Form_9-10","Admission Form 9-10","New admission, Class 9-10",25,0,"Admission Form 9-10 वर्ग 9 और 10 में नामांकन के लिए छात्र का फॉर्म"],
-["Admission_Form_11_Arts","Admission Form 11 Arts","New admission, 11th Arts",26,0,"Admission Form 11 Arts वर्ग 11 कला संकाय में नामांकन के लिए छात्र का फॉर्म"],
-["Admission_Form_11_Science","Admission Form 11 Science","New admission, 11th Science",27,0,"Admission Form 11 Science वर्ग 11 विज्ञान संकाय में नामांकन के लिए छात्र का फॉर्म"],
-["Admission_Form_General","Admission Form (General)","Admission form for any class",28,0,"Admission Form (General) नामांकन आवेदन-पत्र"],
+["student","Admission & Students",[["Admission_Form_9-10","Admission Form 9-10","New admission, Class 9-10",25,0,"Admission Form 9-10 वर्ग 9 और 10 में नामांकन के लिए छात्र का फॉर्म","adm9"],
+["Admission_Form_11_Arts","Admission Form 11 Arts","New admission, 11th Arts",26,0,"Admission Form 11 Arts वर्ग 11 कला संकाय में नामांकन के लिए छात्र का फॉर्म","adma"],
+["Admission_Form_11_Science","Admission Form 11 Science","New admission, 11th Science",27,0,"Admission Form 11 Science वर्ग 11 विज्ञान संकाय में नामांकन के लिए छात्र का फॉर्म","adms"],
+["Admission_Form_General","Admission Form (General)","Admission form for any class",28,0,"Admission Form (General) नामांकन आवेदन-पत्र","admg"],
 ["Admission_Documents_List","Admission Documents List","Papers needed, Class 9 and 11",29,0,"नामांकन के ज़रूरी दस्तावेज़ वर्ग 9 और 11 के नामांकन में लगने वाले काग़ज़ और निर्देश"],
 ["Shapath_Patra_Poshak_Cycle","शपथ-पत्र (Poshak & Cycle)","Parent declaration",30,0,"शपथ-पत्र पोशाक और साइकिल की राशि के लिए अभिभावक की घोषणा"],
 ["TC_Not_Available_Letter","TC Not Available Letter","When TC is not issued",31,0,"TC उपलब्ध नहीं होने का पत्र मध्य विद्यालय धामुचक के छात्र का TC न मिलने का लिखित प्रमाण"],
@@ -215,9 +218,9 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["TC_Application_Form","TC Application","TC Application",36,0,"TC Application स्थानांतरण प्रमाण-पत्र के लिए आवेदन"],
 ["Student_Leave_Application","Student Leave Application","Student Leave Application",37,0,"Student Leave Application छात्र का छुट्टी आवेदन"],
 ["Guardian_Notice_Absent_Student","Guardian Notice","Guardian Notice",38,0,"Guardian Notice अभिभावक को सूचना पत्र अनुपस्थित छात्र"]],"#b8480a"],
-["board","Bihar Board Forms",[["BSEB_10th_Registration_2028","10th Registration 2028","Session 2027-28",39,0,"10th Registration 2028 मैट्रिक परीक्षा 2028 के पंजीयन का फॉर्म, सत्र 2027-28"],
-["BSEB_11th_Registration_Arts_2026-28","11th Registration Arts","Session 2026-28",40,0,"11th Registration Arts इंटर कला के पंजीयन का फॉर्म, सत्र 2026-28"],
-["BSEB_11th_Registration_Science_2026-28","11th Registration Science","Session 2026-28",41,0,"11th Registration Science इंटर विज्ञान के पंजीयन का फॉर्म, सत्र 2026-28"],
+["board","Bihar Board Forms",[["BSEB_10th_Registration_2028","10th Registration","Session 2027-28",39,0,"10th Registration मैट्रिक परीक्षा 2028 के पंजीयन का फॉर्म, सत्र 2027-28","reg10"],
+["BSEB_11th_Registration_Arts_2026-28","11th Registration Arts","Session 2026-28",40,0,"11th Registration Arts इंटर कला के पंजीयन का फॉर्म, सत्र 2026-28","rega"],
+["BSEB_11th_Registration_Science_2026-28","11th Registration Science","Session 2026-28",41,0,"11th Registration Science इंटर विज्ञान के पंजीयन का फॉर्म, सत्र 2026-28","regs"],
 ["BSEB_10th_Exam_Form","10th Exam Form","Exam 2026",42,0,"10th Exam Form मैट्रिक वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
 ["BSEB_12th_Exam_Form_Arts","12th Exam Form Arts","Exam 2026",43,0,"12th Exam Form Arts इंटर कला वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
 ["BSEB_12th_Exam_Form_Science","12th Exam Form Science","Exam 2026",44,0,"12th Exam Form Science इंटर विज्ञान वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
@@ -260,21 +263,28 @@ const give=async(filename,data)=>{
   if(saver)await saver.save({filename,data});
   else if(window.claude?.use)say('Download is not ready here. Please try again in a moment.');
   else{const l=E('a',{href:URL.createObjectURL(data),download:filename});(W.open?W:document.body).append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),60000);say('Download started')}};
-const btn=(id,f,ext,t)=>{
+/* Yearly forms: a new academic year starts on 1 April, and the right session is picked from the date. */
+const Y0=2026,Y1=2035,yearNow=()=>{const n=new Date();return Math.min(Y1,Math.max(Y0,n.getFullYear()-(n.getMonth()<3?1:0)))};
+const sess=(k,a)=>{const d=n=>String(n%100).padStart(2,'0');return k==='reg10'?`${a+1}-${d(a+2)}`:/^(adma|adms|rega|regs)$/.test(k)?`${a}-${d(a+2)}`:`${a}-${d(a+1)}`};
+const badge=(k,a)=>k==='reg10'?'Exam '+(a+2):'Session '+sess(k,a);
+let year=yearNow();
+const btn=(id,f,ext,t,ky)=>{
   const a=E('button',{type:'button',className:'dl '+(ext==='pdf'?'p':'x'),type:'button'},ext==='pdf'?'Download PDF':'Download Excel');
   a.setAttribute('aria-label',`${t}, ${a.textContent}`);
   a.onclick=async()=>{
     if(a.getAttribute('aria-busy'))return;a.setAttribute('aria-busy','true');
-    const filename=`${f}.${ext}`;
-    try{const data=blob((await pack('f-'+id))[filename],ext);
+    let filename=`${f}.${ext}`;
+    try{const y=ky&&await pack(`y/${year}-${ky}`);if(y)filename=`${y.n}.${ext}`;const data=blob(y?y[ext==='pdf'?'p':'x']:(await pack('f-'+id))[filename],ext);
       await give(filename,data)}
     catch(_){say('Download failed. Please try again.')}
     a.removeAttribute('aria-busy')};
   return a};
 let shown='';
-const open=async(id,[f,t])=>{shown=f;$('dt').textContent=t;$('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t),btn(id,f,'pdf',t));if(!d.open)d.showModal();$('dp').scrollTop=0;
-  try{const p=(await pack('p-'+id))[f];if(shown===f)$('dp').replaceChildren(...p.map((x,i)=>E('img',{src:URL.createObjectURL(blob(x,'webp')),alt:`${t}, page ${i+1}`})))}
-  catch(_){if(shown===f)$('dp').firstChild.textContent='Page did not open. Close and try again.'}};
+const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(ky&&!keep)year=yearNow();const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky?`${t} (${badge(ky,now)})`:t;
+  $('dy').hidden=!ky;if(ky){$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(ky==='reg10'?`${sess(ky,Y0+i)} (Exam ${Y0+i+2})`:sess(ky,Y0+i),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;open(id,it,true)}}
+  $('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t,ky),btn(id,f,'pdf',t,ky));if(!d.open)d.showModal();$('dp').scrollTop=0;
+  try{const p=ky?(await pack(`y/${now}-${ky}`)).v:(await pack('p-'+id))[f];if(shown===tag)$('dp').replaceChildren(...p.map((x,i)=>E('img',{src:URL.createObjectURL(blob(x,'webp')),alt:`${t}, page ${i+1}`})))}
+  catch(_){if(shown===tag)$('dp').firstChild.textContent='Page did not open. Close and try again.'}};
 const leave=()=>{if(opened){opened=false;history.back()}else location.hash=cat};
 $('dc').onclick=leave;d.addEventListener('click',e=>{if(e.target===d)leave()});d.addEventListener('cancel',e=>{e.preventDefault();leave()});
 const N=69,thumb=(i,land)=>{const e=E('i',{className:land?'t l':'t'});e.style.backgroundPosition=`${i%10/9*100}% ${Math.floor(i/10)/(Math.ceil(N/10)-1)*100}%`;return E('i',{className:'sh'},e)};
@@ -283,7 +293,7 @@ for(const [id,name,items,col] of DATA){
   const g=E('div',{className:'g'}),s=E('section',{},E('h2',{textContent:name}),g);s.dataset.id=id;s.style.setProperty('--c',col);
   for(const it of items){const [f,t,n,,,alt]=it,b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='form-'+it[3]}},thumb(it[3],it[4]),E('span',{},svg('view'),'View'));
     b.setAttribute('aria-label','View '+t);
-    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{textContent:t})));c.onclick=e=>{if(!b.contains(e.target))b.click()};
+    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{},E('span',{},t,...(it[6]?[E('small',{className:'yb',textContent:badge(it[6],yearNow())})]:[])))));c.onclick=e=>{if(!b.contains(e.target))b.click()};
     {const [x,y]=BOX[cards.length%BOX.length];c.style.setProperty('--a',x);c.style.setProperty('--z',y)}c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
   $('list').append(s)}
 const draw=()=>{const w=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let any=false;
