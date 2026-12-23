@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Blank Formats</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#090e1d);--soft:light-dark(#f5f7fc,#0e152b);--card:light-dark(#fff,#131b35);--ink:light-dark(#111a35,#e8ecfb);--mut:light-dark(#5a6380,#a3adcf);--line:light-dark(#e3e8f4,#263052);--ac:light-dark(#2952e3,#9db3ff);--xl:light-dark(#11663a,#7fdca6);--xb:light-dark(#e5f5ec,#14352a);--pd:light-dark(#b01f2e,#ffa3a8);--pb:light-dark(#fdebec,#3d1b28);--night:#0a1230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:400 14.5px/1.55 "IBM Plex Sans Devanagari","Noto Sans Devanagari",system-ui,sans-serif;text-align:center;overflow-x:clip}
+.w{max-width:1180px;margin:0 auto;padding-inline:16px}
+button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid #5b83ff;outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(img/school.jpg) 38% 50%/cover}
+html{background:var(--bg);scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+body.lock{overflow:hidden}
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;overflow:auto;background:#060d2bb8;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#gate[hidden]{display:none}
+.gb{width:min(560px,100%);padding:44px 26px 38px;background:#fff;color:#111a35;border-top:8px solid #ffd24a;border-radius:3px;box-shadow:0 30px 80px #000a}
+.gb p{margin:0;font-size:14px;font-weight:500;color:#1a3aa8}
+.gb label{display:block;margin:10px 0 20px;font-size:clamp(25px,6.5vw,34px);line-height:1.25;font-weight:600}
+#u{width:100%;height:68px;border:2px solid #1a3aa8;border-radius:3px;background:#f4f6fd;color:#111a35;text-align:center;font-size:clamp(23px,6.6vw,32px);font-weight:500;letter-spacing:.1em}
+#u.bad{border-color:#b9282b;background:#fdebec;animation:sh .35s}
+#gm{min-height:24px;margin-top:12px!important;color:#b9282b!important}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+</style>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gl"><div class="gb"><p>UHS DHAMUCHAK, RAJAULI, NAWADA (BIHAR)</p><label id="gl" for="u">Enter UDISE Code</label><input id="u" type="text" inputmode="numeric" autocomplete="off" maxlength="11" autofocus><p id="gm" role="alert"></p></div></div>
+<div id="site" inert>
+<style>
+header{position:relative;color:#fff;background:radial-gradient(75% 90% at 50% 48%,#071033c9,#0a164a8a 70%,#0a164a70),url(img/school.jpg) 30% 52%/cover;padding:30px 0 104px;overflow:hidden}
+.br{font-weight:500;font-size:15px;color:#ffd24a}
+h1 span{color:#ffd24a;display:block}h1{text-shadow:0 2px 14px #050b26b0;margin:6px 0 0;font-weight:500;font-size:clamp(25px,4vw,38px);line-height:1.3;text-wrap:balance}
+.lead{text-wrap:balance;text-shadow:0 1px 8px #050b26;margin:8px auto 0;max-width:52ch;font-size:15px;color:#f0f4ff}
+.s{position:relative;max-width:520px;margin:24px auto 0}
+.s svg{position:absolute;left:16px;top:14px;width:20px;height:20px;color:#5a6380}
+#q{width:100%;height:48px;border:0;border-radius:3px;background:#fff;color:#111a35;padding:0 16px 0 46px;font-size:16px;box-shadow:0 14px 40px #020a2a80}
+#q::placeholder{color:#626b88;font-size:14.5px}
+@media(max-width:600px){header{padding:22px 0 92px}h1{margin-top:4px}}
+</style>
+<header><div class="w">
+<div class="br">UHS DHAMUCHAK, RAJAULI, NAWADA (BIHAR)</div>
+<h1>School Blank Formats</h1>
+<div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search formats" autocomplete="off"></div>
+</div></header>
+<style>
+.cats{position:relative;margin-top:-52px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--card);border-radius:3px;box-shadow:0 18px 50px #0a12301f;overflow:hidden}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 14px;border:0;border-bottom:2px solid transparent;background:none;font-size:13px;line-height:1.35;color:var(--mut);cursor:pointer}
+.cats svg{width:26px;height:26px;color:light-dark(var(--c,#2952e3),#fff)}
+.cats button:hover{background:var(--soft)}
+.cats button[aria-pressed=true]{color:var(--ink);font-weight:500;background:var(--soft);border-color:var(--c,#2952e3)}
+@media(max-width:760px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats button{padding:14px 4px 10px;gap:6px}}
+</style>
+<div class="body"><div class="w"><div class="cats" id="tabs"></div></div>
+<style>
+.body{display:flow-root;background:light-dark(#ffffffd9,#090e1ddb)}
+main{padding-block:12px 56px}
+section{margin-top:36px}
+h2{margin:0 0 14px;padding:10px 16px;background:var(--c);color:#fff;font-size:17px;line-height:1.35;font-weight:500}
+.g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.c{width:calc((100% - 64px)/5);display:flex;flex-direction:column;background:var(--card);border-radius:3px;box-shadow:0 1px 4px #0a123029;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.c:hover{box-shadow:0 14px 34px #0a123024;transform:translateY(-3px)}
+.th{position:relative;border:0;padding:18px 0;background:var(--soft);cursor:pointer;display:grid;place-items:center}
+.t{display:block;width:104px;height:147px;background:#fff url(img/thumbs.jpg) 0 0/1000% auto}.t.l{clip-path:inset(25% 0);transform:scale(1.42)}.sh{display:block;filter:blur(1.1px) drop-shadow(0 4px 9px #0a12303d);transition:filter .2s}.th:hover .sh{filter:blur(.4px) drop-shadow(0 4px 9px #0a12303d)}
+.th span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:3px;background:#2952e3;color:#fff;font-size:13.5px;font-weight:500;box-shadow:0 6px 18px #0a123059}.th span svg{width:16px;height:16px}
+.b{flex:1;padding:12px 10px 10px;display:flex;flex-direction:column}
+.b h3{margin:0;font-size:14.5px;line-height:1.4;font-weight:500;overflow-wrap:break-word}
+.a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}
+.dl{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:0;border-radius:3px;font-weight:500;font-size:13.5px;cursor:pointer;transition:filter .15s}
+.dl svg{width:15px;height:15px;flex:none}.dl:hover{filter:brightness(.95)}
+.dl.x{background:#17733f;color:#fff}.dl.p{background:#b9282b;color:#fff}.dl[aria-busy=true]{opacity:.5}
+#none{padding:48px 0}
+@media(max-width:1000px){.c{width:calc((100% - 32px)/3)}}
+@media(max-width:640px){section{margin-top:28px}h2{margin-bottom:10px;font-size:16px}.g{gap:8px}.c{width:calc((100% - 8px)/2)!important}.c{width:calc((100% - 12px)/2)}.b{padding:10px 8px 8px}.a{gap:6px}.dl svg{display:none}}
+</style>
+<main class="w"><div id="list"></div><p id="none" hidden>No format found. Try a short word like "leave" or "admission".</p></main></div>
+<style>
+footer{background:#081030d9;color:#cbd6ff;padding:24px 16px;font-size:14px}
+footer p{margin:0}.pr{color:#fff;font-size:16px;font-weight:500}
+.cr{margin-top:4px!important}
+dialog{width:min(800px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog::backdrop{background:#050a1ecc}
+.dh{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;align-items:center;padding:8px 12px;background:var(--night);color:#fff}
+.dh b{grid-column:2;font-weight:500;font-size:15px;line-height:1.35}.dh button{min-height:44px;border:0;border-radius:3px;background:#ffffff1f;color:#fff;font-size:14px;cursor:pointer}
+.pg{overflow:auto;background:light-dark(#dfe4f0,#050914);padding:14px}.pg img{display:block;width:100%;height:auto;margin:0 auto 14px;background:#fff;box-shadow:0 4px 18px #0a123026}
+.df{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+#msg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20;background:#0a1230;color:#fff;border:1px solid #ffffff33;border-radius:3px;padding:9px 18px;width:max-content;max-width:92vw}
+</style>
+<footer><p class="pr">Presented by UHS DHAMUCHAK</p><p>RAJAULI, NAWADA (BIHAR)</p><p class="cr">Website Created &amp; Managed by: Ankush Sir</p></footer>
+<dialog id="d" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pg" id="dp"></div><div class="df" id="df"></div></dialog>
+<div id="msg" role="status" hidden></div>
+</div>
+<script>
+{
+// [section id, section name, [[file name, title, what it is for, place in img/thumbs.jpg, 1 if landscape, Hindi words for search], ...], colour]
+const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly statement, TRE-1",0,1,"TRE-1 अनुपस्थिति विवरणी TRE-1 शिक्षकों की महीने की उपस्थिति और वेतन का ब्यौरा, DEO कार्यालय के लिए"],
+["Absentee_TRE-2","TRE-2 Absentee","Monthly statement, TRE-2",1,1,"TRE-2 अनुपस्थिति विवरणी TRE-2 शिक्षकों की महीने की उपस्थिति और वेतन का ब्यौरा, DEO कार्यालय के लिए"],
+["Absentee_TRE-3","TRE-3 Absentee","Monthly statement, TRE-3",2,1,"TRE-3 अनुपस्थिति विवरणी TRE-3 शिक्षकों की महीने की उपस्थिति और वेतन का ब्यौरा, DEO कार्यालय के लिए"],
+["Absentee_HM","HM Absentee","Monthly statement, Headmaster",3,1,"प्रधानाध्यापक (HM) विवरणी प्रधानाध्यापक की महीने की उपस्थिति और वेतन का ब्यौरा"],
+["Absentee_Vishisht_Shikshak","Exclusive Teacher Absentee","Monthly statement, विशिष्ट शिक्षक",4,1,"विशिष्ट शिक्षक विवरणी विशिष्ट शिक्षक (Exclusive Teacher) की महीने की उपस्थिति और वेतन का ब्यौरा"],
+["Absentee_Ratri_Prahari","Night Guard Absentee","Monthly statement, Night Guard",5,1,"रात्रि प्रहरी विवरणी रात्रि प्रहरी (Night Guard) के महीने के कार्य दिवस का ब्यौरा"],
+["Absentee_All_Teachers","All Teachers Absentee","All staff in one page",6,1,"सभी शिक्षकों की विवरणी HM, TRE-1, 2, 3 और विशिष्ट शिक्षक, सबका ब्यौरा एक ही पेज में"],
+["Absentee_Middle_School_UMS","Middle School (UMS) Absentee","Class 1 to 8 teachers",7,1,"मध्य विद्यालय विवरणी वर्ग 1 से 8 वाले विद्यालय के शिक्षकों की महीने की विवरणी"],
+["Letter_Absentee_TRE-1","TRE-1 Forwarding Letter","Letter to DEO office",8,0,"TRE-1 विवरणी का पत्र TRE-1 विवरणी के साथ DEO कार्यालय को दिया जाने वाला पत्र"],
+["Letter_Absentee_TRE-2","TRE-2 Forwarding Letter","Letter to DEO office",9,0,"TRE-2 विवरणी का पत्र TRE-2 विवरणी के साथ DEO कार्यालय को दिया जाने वाला पत्र"],
+["Letter_Absentee_TRE-3","TRE-3 Forwarding Letter","Letter to DEO office",10,0,"TRE-3 विवरणी का पत्र TRE-3 विवरणी के साथ DEO कार्यालय को दिया जाने वाला पत्र"],
+["Letter_Absentee_HM","HM Forwarding Letter","Letter to DEO office",11,0,"HM विवरणी का पत्र प्रधानाध्यापक की विवरणी के साथ DEO कार्यालय को दिया जाने वाला पत्र"]],"#1d4fd8"],
+["teacher","Application Forms",[["Leave_Application_Prapatra","Leave Application Form","For CL, medical and other leave",12,0,"अवकाश आवेदन का प्रपत्र CL, चिकित्सा, मातृत्व या अर्जित छुट्टी लेने के लिए शिक्षक का फॉर्म"],
+["Property_Return_Form","Property Return Form","Yearly assets and liabilities",13,0,"संपत्ति विवरणी शिक्षक की चल-अचल संपत्ति और कर्ज़ की सालाना घोषणा"],
+["eShikshakosh_DCF_Short","e-Shikshakosh DCF (Short)","Teacher profile, short form",14,0,"e-Shikshakosh DCF (छोटा) e-Shikshakosh पर शिक्षक की प्रोफ़ाइल भरने की जानकारी, छोटा फॉर्म"],
+["eShikshakosh_DCF_Full","e-Shikshakosh DCF (Full)","Teacher profile, full form",15,0,"e-Shikshakosh DCF (पूरा) शिक्षक की पूरी जानकारी: पदस्थापन, वेतन, योग्यता और प्रशिक्षण"],
+["Teacher_Details","Teacher Details","One teacher, one page",16,0,"Teacher Details एक शिक्षक की सारी ज़रूरी जानकारी एक पेज में"],
+["Employee_Details_Format","Employee Details Format","List of all teachers",17,1,"Employee Details Format कई शिक्षकों की जानकारी एक साथ जमा करने की सूची (Compile वाला)"],
+["Annexure-I_DDO_Employee_Details","Annexure-I (DDO Wise)","DDO wise employee list",18,1,"Annexure-I DDO और कोषागार के हिसाब से कर्मचारियों की सूची"],
+["Sanshodhit_Prapatra-1","संशोधित प्रपत्र-1","Teacher and staff details",19,1,"संशोधित प्रपत्र-1 विद्यालय के सभी शिक्षकों और कर्मियों की विवरणी, प्रधान द्वारा भरी जाती है"]],"#7a2fc0"],
+["salary","Salary & Tax",[["Annual_Salary_Deduction_Statement","Annual Salary Statement","March to February, auto total",20,1,"सालाना वेतन और कटौती विवरणी मार्च से फरवरी तक का वेतन और कटौती, Excel में जोड़ अपने आप"],
+["Income_Tax_Schedule_2025-26","Income Tax Schedule","Tax calculation, FY 2025-26",21,0,"आयकर की अनुसूची शिक्षक के सालाना आयकर की गणना, वित्तीय वर्ष 2025-26"],
+["Form_16_Part_A_B","Form 16","TDS, Part A and Part B",22,0,"Form 16 वेतन से कटे TDS का प्रमाण पत्र, Part A और Part B"],
+["Arrear_Statement","Arrear Statement","Pending salary calculation",23,1,"Arrear Statement बकाया वेतन का हिसाब: मिलना था, मिला और अंतर की राशि"],
+["Census_2027_Bank_Details","Census 2027 Bank Details","Supervisor and enumerator",24,1,"जनगणना 2027 बैंक विवरण जनगणना में लगे पर्यवेक्षक और प्रगणक के बैंक खाते का विवरण"]],"#0b7a6b"],
+["student","Admission & Students",[["Admission_Form_9-10","Admission Form 9-10","New admission, Class 9-10",25,0,"Admission Form 9-10 वर्ग 9 और 10 में नामांकन के लिए छात्र का फॉर्म"],
+["Admission_Form_11_Arts","Admission Form 11 Arts","New admission, 11th Arts",26,0,"Admission Form 11 Arts वर्ग 11 कला संकाय में नामांकन के लिए छात्र का फॉर्म"],
+["Admission_Form_11_Science","Admission Form 11 Science","New admission, 11th Science",27,0,"Admission Form 11 Science वर्ग 11 विज्ञान संकाय में नामांकन के लिए छात्र का फॉर्म"],
+["Admission_Documents_List","Admission Documents List","Papers needed, Class 9 and 11",28,0,"नामांकन के ज़रूरी दस्तावेज़ वर्ग 9 और 11 के नामांकन में लगने वाले काग़ज़ और निर्देश"],
+["Shapath_Patra_Poshak_Cycle","शपथ-पत्र (Poshak & Cycle)","Parent declaration",29,0,"शपथ-पत्र पोशाक और साइकिल की राशि के लिए अभिभावक की घोषणा"],
+["TC_Not_Available_Letter","TC Not Available Letter","When TC is not issued",30,0,"TC उपलब्ध नहीं होने का पत्र मध्य विद्यालय धामुचक के छात्र का TC न मिलने का लिखित प्रमाण"],
+["UDISE_Form_S02","UDISE+ Form S02","Add a student",31,1,"UDISE+ Form S02 UDISE+ में छूटे हुए छात्र का नाम जोड़ने के लिए"],
+["UDISE_Form_S03","UDISE+ Form S03","Correct student details",32,0,"UDISE+ Form S03 UDISE+ में छात्र का नाम, जन्मतिथि, आधार या कक्षा सुधारने के लिए"]],"#b8480a"],
+["board","Bihar Board Forms",[["BSEB_10th_Registration_2028","10th Registration 2028","Session 2027-28",33,0,"10th Registration 2028 मैट्रिक परीक्षा 2028 के पंजीयन का फॉर्म, सत्र 2027-28"],
+["BSEB_11th_Registration_Arts_2026-28","11th Registration Arts","Session 2026-28",34,0,"11th Registration Arts इंटर कला के पंजीयन का फॉर्म, सत्र 2026-28"],
+["BSEB_11th_Registration_Science_2026-28","11th Registration Science","Session 2026-28",35,0,"11th Registration Science इंटर विज्ञान के पंजीयन का फॉर्म, सत्र 2026-28"],
+["BSEB_10th_Exam_Form","10th Exam Form","Exam 2026",36,0,"10th Exam Form मैट्रिक वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
+["BSEB_12th_Exam_Form_Arts","12th Exam Form Arts","Exam 2026",37,0,"12th Exam Form Arts इंटर कला वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
+["BSEB_12th_Exam_Form_Science","12th Exam Form Science","Exam 2026",38,0,"12th Exam Form Science इंटर विज्ञान वार्षिक परीक्षा 2026 में बैठने का फॉर्म"],
+["BSEB_10th_Compartment_Form","10th Compartment Form","Exam 2025, Ex and Betterment",39,0,"10th Compartment Form कंपार्टमेंट, बेटरमेंट और पूर्ववर्ती छात्रों का मैट्रिक परीक्षा फॉर्म, 2025"]],"#b81f56"],
+["marks","Marks & Lists",[["Marksheet_10th_Praptank_Panji","10th Marks Register","Sent-up exam marks",40,1,"10th प्राप्तांक पंजी मैट्रिक Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
+["Marksheet_12th_Arts_Praptank_Panji","12th Arts Marks Register","Sent-up exam marks",41,1,"12th Arts प्राप्तांक पंजी इंटर कला Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
+["Marksheet_12th_Science_Praptank_Panji","12th Science Marks Register","Sent-up exam marks",42,1,"12th Science प्राप्तांक पंजी इंटर विज्ञान Sent-up (जाँच) परीक्षा के अंक चढ़ाने की पंजी"],
+["Matric_Non_Sent_Up_List","10th Non-Sent-Up List","Absent or failed students",43,1,"10th Non-Sent-Up सूची मैट्रिक जाँच परीक्षा में अनुपस्थित या अनुत्तीर्ण छात्रों की सूची"],
+["Inter_Non_Sent_Up_Arts","12th Arts Non-Sent-Up List","Absent or failed students",44,1,"12th Arts Non-Sent-Up सूची इंटर कला जाँच परीक्षा में अनुपस्थित या अनुत्तीर्ण छात्रों की सूची"],
+["Inter_Non_Sent_Up_Science","12th Science Non-Sent-Up List","Absent or failed students",45,1,"12th Science Non-Sent-Up सूची इंटर विज्ञान जाँच परीक्षा में अनुपस्थित या अनुत्तीर्ण छात्रों की सूची"],
+["Matric_Blind_Sent_Up","Blind Students Sent-Up","10th, passed students",46,1,"दृष्टिबाधित Sent-Up जाँच परीक्षा में पास दृष्टिबाधित छात्रों का प्रपत्र"],
+["Matric_Blind_Non_Sent_Up","Blind Students Non-Sent-Up","10th, absent or failed",47,1,"दृष्टिबाधित Non-Sent-Up जाँच परीक्षा में अनुपस्थित या अनुत्तीर्ण दृष्टिबाधित छात्रों का प्रपत्र"]],"#0f6f9c"],
+["school","School Letters",[["School_Letterpad","School Letterpad","For any official letter",48,0,"स्कूल लेटर पैड स्कूल की ओर से कोई भी पत्र लिखने के लिए"],
+["Notice_Blank","Blank Notice","For any school notice",49,0,"सूचना (ख़ाली) छात्रों, शिक्षकों या अभिभावकों के लिए कोई भी सूचना लिखने के लिए"],
+["Notice_Exam_Form","Exam Form Notice","Form fill-up dates and papers",50,0,"फॉर्म भरने की सूचना बोर्ड परीक्षा का फॉर्म भरने की तारीख और ज़रूरी काग़ज़ की सूचना"],
+["Notice_Dummy_Registration","Dummy Registration Notice","Correction and signature date",51,0,"डमी पंजीयन की सूचना डमी पंजीयन में सुधार और हस्ताक्षर की अंतिम तारीख की सूचना"],
+["PTM_Karyawahi_Panji","PTM Proceeding Register","Meeting record with signatures",52,0,"PTM कार्यवाही पंजी अभिभावक-शिक्षक बैठक की कार्यवाही और उपस्थिति के हस्ताक्षर"]],"#4d6b12"]];
+const ICON={all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',absent:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',teacher:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',salary:'M7 5h10M7 9h10M7 5h3a4 4 0 0 1 0 8H7l7 7',student:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5',board:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',marks:'M4 4h16v16H4zM4 9h16M4 14h16M10 4v16',school:'M3 7l9 6 9-6M3 6h18v13H3z',view:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',dl:'M12 4v11M7 11l5 5 5-5M5 20h14'};
+const svg=n=>{const t=document.createElement('template');t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;return t.content.firstChild};
+const $=i=>document.getElementById(i),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+let locked=true,cat='all',saver=null,timer,opened=false,moved=false;
+const say=t=>{const m=$('msg');m.textContent=t;(d.open?d:document.body).append(m);m.hidden=false;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,4000)};
+const d=$('d');
+if(window.claude?.use)window.claude.use('downloads').then(s=>saver=s).catch(()=>{});
+// Forms live in data/f-<section>.json and page previews in data/p-<section>.json, as base64 keyed by file name.
+const got={},pack=n=>got[n]??=fetch(`data/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete got[n];throw e});
+const MIME={pdf:'application/pdf',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',webp:'image/webp'};
+const blob=(b64,ext)=>new Blob([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],{type:MIME[ext]});
+const btn=(id,f,ext,t)=>{
+  const a=E('button',{type:'button',className:'dl '+(ext==='pdf'?'p':'x'),type:'button'},ext==='pdf'?'PDF':'Excel');
+  a.setAttribute('aria-label',`${t} ${a.textContent} download`);
+  a.onclick=async()=>{
+    if(a.getAttribute('aria-busy'))return;a.setAttribute('aria-busy','true');
+    const filename=`${f}.${ext}`;
+    try{const data=blob((await pack('f-'+id))[filename],ext);
+      if(saver)await saver.save({filename,data});
+      else if(window.claude?.use)say('Download is not ready here. Please try again in a moment.');
+      else{const l=E('a',{href:URL.createObjectURL(data),download:filename});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),60000);say('Download started')}}
+    catch(_){say('Download failed. Please try again.')}
+    a.removeAttribute('aria-busy')};
+  return a};
+let shown='';
+const open=async(id,[f,t])=>{shown=f;$('dt').textContent=t;$('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t),btn(id,f,'pdf',t));if(!d.open)d.showModal();$('dp').scrollTop=0;
+  try{const p=(await pack('p-'+id))[f];if(shown===f)$('dp').replaceChildren(...p.map((x,i)=>E('img',{src:URL.createObjectURL(blob(x,'webp')),alt:`${t}, page ${i+1}`})))}
+  catch(_){if(shown===f)$('dp').firstChild.textContent='Page did not open. Close and try again.'}};
+const leave=()=>{if(opened){opened=false;history.back()}else location.hash=cat};
+$('dc').onclick=leave;d.addEventListener('click',e=>{if(e.target===d)leave()});d.addEventListener('cancel',e=>{e.preventDefault();leave()});
+const N=53,thumb=(i,land)=>{const e=E('i',{className:land?'t l':'t'});e.style.backgroundPosition=`${i%10/9*100}% ${Math.floor(i/10)/(Math.ceil(N/10)-1)*100}%`;return E('i',{className:'sh'},e)};
+const cards=[];
+for(const [id,name,items,col] of DATA){
+  const g=E('div',{className:'g'}),s=E('section',{},E('h2',{textContent:name}),g);s.dataset.id=id;s.style.setProperty('--c',col);
+  for(const it of items){const [f,t,n,,,alt]=it,b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='form-'+it[3]}},thumb(it[3],it[4]),E('span',{},svg('view'),'View'));
+    b.setAttribute('aria-label','View '+t);
+    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{textContent:t}),E('div',{className:'a'},btn(id,f,'xlsx',t),btn(id,f,'pdf',t))));
+    c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
+  $('list').append(s)}
+const draw=()=>{const w=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let any=false;
+  for(const s of $('list').children){let v=false;for(const c of s.querySelectorAll('.c')){const ok=(cat==='all'||cat===s.dataset.id)&&w.every(x=>c.dataset.k.includes(x));c.hidden=!ok;c.style.display=ok?'':'none';v||=ok}s.hidden=!v;any||=v}
+  $('none').hidden=any};
+for(const [id,name,,col] of [['all','All Formats'],...DATA]){
+  const b=E('button',{type:'button',onclick:()=>{moved=true;const h=id==='all'?'':'#'+id;if(location.hash===h)route();else location.hash=h||'all'}},svg(id),name);
+  b.dataset.id=id;if(col)b.style.setProperty('--c',col);b.setAttribute('aria-pressed',id==='all');$('tabs').append(b)}
+const setCat=id=>{cat=id;for(const y of $('tabs').children)y.setAttribute('aria-pressed',y.dataset.id===id);draw()};
+const route=()=>{if(locked)return;const h=location.hash.slice(1),m=/^form-(\d+)$/.exec(h);
+  if(m){for(const [id,,items] of DATA)for(const it of items)if(it[3]===+m[1])return void open(id,it);return}
+  opened=false;const was=d.open;if(was)d.close();
+  const id=DATA.some(x=>x[0]===h)?h:'all';if(was&&id===cat)return;
+  setCat(id);if(moved&&id!=='all')$('tabs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});moved=false};
+addEventListener('hashchange',route);
+$('q').addEventListener('input',()=>{if(cat!=='all')setCat('all');draw()});
+// The site opens by itself once the right UDISE code is typed. This keeps casual visitors out; it is not real security.
+document.body.classList.add('lock');
+const KEY='6536e927782f54c4dff0a8429a30213a296ec894e1605ae0bc67a7e902169d7d',u=$('u');
+// 30 minutes with no tap, scroll or key locks the site again. Clock time is compared, so a sleeping phone counts too.
+const IDLE=30*60*1000;let last=Date.now();
+const lock=()=>{locked=true;if(d.open)d.close();$('gate').hidden=false;$('site').inert=true;document.body.classList.add('lock');u.value='';u.classList.remove('bad');$('gm').textContent='Site locked. Enter UDISE Code again.';u.focus()};
+const check=()=>{if(!locked&&Date.now()-last>=IDLE)lock()};
+for(const e of ['pointerdown','keydown','wheel','touchmove','scroll'])addEventListener(e,()=>{check();if(!locked)last=Date.now()},{capture:true,passive:true});
+setInterval(check,15000);addEventListener('visibilitychange',check);addEventListener('focus',check);
+const unlock=()=>{last=Date.now();$('gm').textContent='';locked=false;$('gate').hidden=true;$('site').inert=false;document.body.classList.remove('lock');u.blur();scrollTo(0,0);route()};
+u.addEventListener('input',async()=>{
+  const v=u.value.replace(/[०-९]/g,c=>c.charCodeAt(0)-2406).replace(/\D/g,'').slice(0,11);u.value=v;u.classList.remove('bad');
+  if(v.length<11){if(v)$('gm').textContent='';return}
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(h===KEY)return unlock();
+  u.classList.add('bad');$('gm').textContent='Wrong UDISE Code';u.value=''});
+u.focus();
+}
+</script>
+</body>
+</html>
