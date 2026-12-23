@@ -106,7 +106,7 @@ dialog::backdrop{background:#050a1ecc}
 #msg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20;background:#0a1230;color:#fff;border:1px solid #ffffff33;border-radius:3px;padding:9px 18px;width:max-content;max-width:92vw}
 </style>
 <footer><p class="pr">Presented by UHS DHAMUCHAK</p><p>RAJAULI, NAWADA (BIHAR)</p><p>Education Department, Govt. of Bihar</p><p class="cr">Website Created &amp; Managed by: Ankush Sir</p></footer>
-<dialog id="d" aria-labelledby="dt"><div class="dh"><span class="tm" role="timer" aria-label="Time left before the UDISE code is asked again"></span><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pw"><div class="ys" id="dy" hidden><label for="ys">Session</label><select id="ys"></select></div><div class="pg" id="dp"></div></div><div class="df" id="df"></div></dialog>
+<dialog id="d" aria-labelledby="dt"><div class="dh"><span class="tm" role="timer" aria-label="Time left before the UDISE code is asked again"></span><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pw"><div class="ys" id="dy" hidden><label id="yb"><span id="yl">Session</span><select id="ys"></select></label><div id="yf"></div></div><div class="pg" id="dp"></div></div><div class="df" id="df"></div></dialog>
 <style>
 @font-face{font-family:LF;font-weight:400;src:url(font/devanagari-400.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:LF;font-weight:700;src:url(font/devanagari-700.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
@@ -164,7 +164,7 @@ h2{--a:color-mix(in srgb,var(--c) 72%,#fff);--z:color-mix(in srgb,var(--c) 88%,#
 .live b,.live small{text-shadow:0 1px 3px #0009}.live>svg{width:52px;height:52px;padding:10px;border-radius:13px;color:#fff;background:linear-gradient(145deg,#ffffff73,#ffffff1f);box-shadow:inset 0 1px 1px #ffffffd0,0 5px 10px #00000047}
 .live i{border-radius:9px;background:linear-gradient(#fff0b8,#ffc62e 52%,#f0a500);box-shadow:inset 0 1px 1px #fff,0 4px 0 #a86a00,0 10px 16px #0005}
 .dl{min-height:52px;font-size:15px;font-weight:600;text-shadow:0 1px 2px #0008}.dl.x{--a:#1fae5f;--z:#0a5c33;background:linear-gradient(170deg,#1c9a54,#0a5c33)}.dl.p{--a:#ee4a4d;--z:#8f1220;background:linear-gradient(170deg,#d93438,#8f1220)}
-.pw{display:flex;flex-direction:column;overflow:hidden}.pg{flex:1}.ys{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px;background:linear-gradient(100deg,#ec2f7b,#8427d6 52%,#1f55f0);color:#fff;font-weight:600}.ys[hidden]{display:none}
+.pw{display:flex;flex-direction:column;overflow:hidden}.pg{flex:1}.ys{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px;background:linear-gradient(100deg,#ec2f7b,#8427d6 52%,#1f55f0);color:#fff;font-weight:600}.ys[hidden],.ys label[hidden]{display:none}.ys{flex-wrap:wrap;gap:6px 14px;padding:6px 14px 9px}.ys label{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px}#yf{display:contents}.ys input{min-height:42px;width:150px;padding:4px 10px;border:0;border-radius:8px;background:#fff;color:#111a35;color-scheme:light;font:inherit;font-weight:600;font-size:16px;box-shadow:inset 0 -2px 4px #0002,0 3px 8px #0004}
 .ys select{min-height:42px;padding:4px 12px;border:0;border-radius:8px;background:#fff;color:#111a35;font-weight:600;font-size:16px;text-align:center;box-shadow:inset 0 -2px 4px #0002,0 3px 8px #0004}
 .yb{display:block;width:max-content;margin:4px auto 0;padding:2px 10px;border-radius:6px;background:linear-gradient(#fff0b8,#ffc62e 60%,#f0a500);color:#2b1650;font-size:12.5px;font-weight:600;text-shadow:none}
 .df{gap:14px;padding:12px 14px 18px}
@@ -198,7 +198,7 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["Leave_Application_Prapatra","Leave Application Form","For CL, medical and other leave",13,0,"अवकाश आवेदन का प्रपत्र CL, चिकित्सा, मातृत्व या अर्जित छुट्टी लेने के लिए शिक्षक का फॉर्म"],
 ["eShikshakosh_DCF_Short","e-Shikshakosh DCF (Short)","Teacher profile, short form",14,0,"e-Shikshakosh DCF (छोटा) e-Shikshakosh पर शिक्षक की प्रोफ़ाइल भरने की जानकारी, छोटा फॉर्म"],
 ["eShikshakosh_DCF_Full","e-Shikshakosh DCF (Full)","Teacher profile, full form",15,0,"e-Shikshakosh DCF (पूरा) शिक्षक की पूरी जानकारी: पदस्थापन, वेतन, योग्यता और प्रशिक्षण"],
-["Teacher_Details","Teacher Details","One teacher, one page",16,0,"Teacher Details एक शिक्षक की सारी ज़रूरी जानकारी एक पेज में"],
+["Teacher_Details","Teacher Details","One teacher, one page",16,0,"Teacher Details एक शिक्षक की सारी ज़रूरी जानकारी एक पेज में","n_td"],
 ["Format-1_Employee_Details","Format-1 (Employee Details)","One teacher, with declaration",17,0,"Format-1 शिक्षक विवरण एक शिक्षक की पूरी जानकारी, हस्ताक्षर और सत्यापन के साथ employee details format teacher"],
 ["Employee_Details_Format","Employee Details Format","List of all teachers",18,1,"Employee Details Format कई शिक्षकों की जानकारी एक साथ जमा करने की सूची (Compile वाला)"],
 ["Annexure-I_DDO_Employee_Details","Annexure-I (DDO Wise)","DDO wise employee list",19,1,"Annexure-I DDO और कोषागार के हिसाब से कर्मचारियों की सूची"],
@@ -210,9 +210,9 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["Admission_Form_11_Arts","Admission Form 11 Arts","New admission, 11th Arts",25,0,"Admission Form 11 Arts वर्ग 11 कला संकाय में नामांकन के लिए छात्र का फॉर्म","adma"],
 ["Admission_Form_11_Science","Admission Form 11 Science","New admission, 11th Science",26,0,"Admission Form 11 Science वर्ग 11 विज्ञान संकाय में नामांकन के लिए छात्र का फॉर्म","adms"],
 ["Admission_Form_General","Admission Form (General)","Admission form for any class",27,0,"Admission Form (General) नामांकन आवेदन-पत्र","admg"],
-["Admission_Documents_List","Admission Documents List","Papers needed, Class 9 and 11",28,0,"नामांकन के ज़रूरी दस्तावेज़ वर्ग 9 और 11 के नामांकन में लगने वाले काग़ज़ और निर्देश"],
-["Shapath_Patra_Poshak_Cycle","शपथ-पत्र (Poshak & Cycle)","Parent declaration",29,0,"शपथ-पत्र पोशाक और साइकिल की राशि के लिए अभिभावक की घोषणा"],
-["TC_Not_Available_Letter","TC Not Available Letter","When TC is not issued",30,0,"TC उपलब्ध नहीं होने का पत्र मध्य विद्यालय धामुचक के छात्र का TC न मिलने का लिखित प्रमाण"],
+["Admission_Documents_List","Admission Documents List","Papers needed, Class 9 and 11",28,0,"नामांकन के ज़रूरी दस्तावेज़ वर्ग 9 और 11 के नामांकन में लगने वाले काग़ज़ और निर्देश","n_dl"],
+["Shapath_Patra_Poshak_Cycle","शपथ-पत्र (Poshak & Cycle)","Parent declaration",29,0,"शपथ-पत्र पोशाक और साइकिल की राशि के लिए अभिभावक की घोषणा","n_sp"],
+["TC_Not_Available_Letter","TC Not Available Letter","When TC is not issued",30,0,"TC उपलब्ध नहीं होने का पत्र मध्य विद्यालय धामुचक के छात्र का TC न मिलने का लिखित प्रमाण","n_tn"],
 ["UDISE_Form_S02","UDISE+ Form S02","Add a student",31,1,"UDISE+ Form S02 UDISE+ में छूटे हुए छात्र का नाम जोड़ने के लिए"],
 ["UDISE_Form_S03","UDISE+ Form S03","Correct student details",32,0,"UDISE+ Form S03 UDISE+ में छात्र का नाम, जन्मतिथि, आधार या कक्षा सुधारने के लिए"],
 ["Character_Certificate","Character Certificate","Character Certificate",33,0,"Character Certificate चरित्र प्रमाण-पत्र हिंदी और English","c_cc"],
@@ -242,11 +242,11 @@ const DATA=[["absent","Absentee",[["Absentee_TRE-1","TRE-1 Absentee","Monthly st
 ["Exam_Seating_Plan","Seating Plan","Seating Plan",57,0,"Seating Plan परीक्षा बैठने की व्यवस्था","c_sp"],
 ["Invigilator_Duty_Chart","Invigilator Duty Chart","Invigilator Duty Chart",58,1,"Invigilator Duty Chart वीक्षक ड्यूटी चार्ट","c_id"],
 ["Document_Distribution_Register","Admit Card / Marksheet Register","Admit Card / Marksheet Register",59,0,"Admit Card / Marksheet Register वितरण पंजी admit card marksheet","s_dd"]],"#0f6f9c"],
-["school","Letters & Registers",[["School_Letterpad","School Letterpad","For any official letter",60,0,"स्कूल लेटर पैड स्कूल की ओर से कोई भी पत्र लिखने के लिए"],
-["Notice_Blank","Blank Notice","For any school notice",61,0,"सूचना (ख़ाली) छात्रों, शिक्षकों या अभिभावकों के लिए कोई भी सूचना लिखने के लिए"],
+["school","Letters & Registers",[["School_Letterpad","School Letterpad","For any official letter",60,0,"स्कूल लेटर पैड स्कूल की ओर से कोई भी पत्र लिखने के लिए","n_lp"],
+["Notice_Blank","Blank Notice","For any school notice",61,0,"सूचना (ख़ाली) छात्रों, शिक्षकों या अभिभावकों के लिए कोई भी सूचना लिखने के लिए","n_nb"],
 ["Notice_Exam_Form","Exam Form Notice","Form fill-up dates and papers",62,0,"फॉर्म भरने की सूचना बोर्ड परीक्षा का फॉर्म भरने की तारीख और ज़रूरी काग़ज़ की सूचना","e_ne"],
 ["Notice_Dummy_Registration","Dummy Registration Notice","Correction and signature date",63,0,"डमी पंजीयन की सूचना डमी पंजीयन में सुधार और हस्ताक्षर की अंतिम तारीख की सूचना","e_nd"],
-["PTM_Karyawahi_Panji","PTM Proceeding Register","Meeting record with signatures",64,0,"PTM कार्यवाही पंजी अभिभावक-शिक्षक बैठक की कार्यवाही और उपस्थिति के हस्ताक्षर"],
+["PTM_Karyawahi_Panji","PTM Proceeding Register","Meeting record with signatures",64,0,"PTM कार्यवाही पंजी अभिभावक-शिक्षक बैठक की कार्यवाही और उपस्थिति के हस्ताक्षर","n_pt"],
 ["Class_Routine","Class Routine","Class Routine",65,1,"Class Routine समय-सारणी","s_cr"],
 ["Student_Attendance_Register","Student Attendance Register","Student Attendance Register",66,1,"Student Attendance Register छात्र उपस्थिति पंजी","c_ar"],
 ["Lesson_Plan","Lesson Plan","Lesson Plan",67,0,"Lesson Plan पाठ योजना"],
@@ -268,26 +268,50 @@ const give=async(filename,data)=>{
   else if(window.claude?.use)say('Download is not ready here. Please try again in a moment.');
   else{const l=E('a',{href:URL.createObjectURL(data),download:filename});(W.open?W:document.body).append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(l.href),60000);say('Download started')}};
 /* Yearly forms: a new academic year starts on 1 April, and the right session is picked from the date. Keys starting with c_ follow the calendar year. */
-const Y0=2026,Y1=2035,yearNow=k=>{const n=new Date();return Math.min(Y1,Math.max(Y0,n.getFullYear()-(n.getMonth()<3&&k?.[0]!=='c'?1:0)))};
+const Y0=2026,Y1=2035,yearNow=k=>{if(k?.[0]==='n')return Y0;const n=new Date();return Math.min(Y1,Math.max(Y0,n.getFullYear()-(n.getMonth()<3&&k?.[0]!=='c'?1:0)))};
 const sess=(k,a)=>{const d=n=>String(n%100).padStart(2,'0');return /^(exa|exs)$/.test(k)?`${a-1}-${d(a+1)}`:k==='reg10'?`${a+1}-${d(a+2)}`:/^(adma|adms|rega|regs)$/.test(k)?`${a}-${d(a+2)}`:`${a}-${d(a+1)}`};
-const exam=(k,a)=>k==='reg10'?a+2:k[0]==='e'?a+1:0,badge=(k,a)=>exam(k,a)?'Exam '+exam(k,a):k[0]==='c'?'Year '+a:'Session '+sess(k,a);
+const exam=(k,a)=>k==='reg10'?a+2:k[0]==='e'?a+1:0,badge=(k,a)=>k[0]==='n'?'':exam(k,a)?'Exam '+exam(k,a):k[0]==='c'?'Year '+a:'Session '+sess(k,a);
 let year=yearNow();
+/* Month and date places. The PDF holds a small one-bit picture and the Excel sheet a padded cell for each place;
+   the chosen value is written over them, so sizes and offsets in the files never change. */
+let vals={};
+const MON={m:['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],e:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const written=(y,k)=>{const v=vals[k],t=y.F.find(x=>x[0]===k)[1];return!v?'':t==='d'?v.split('-').reverse().join('/'):MON[t][v-1]};
+const stamp=(x,p,text,X,Y,w,h)=>{let z=p.f*h;const f=()=>x.font=`${p.b?700:400} ${z}px LF,Arial,sans-serif`;f();const m=x.measureText(text).width;if(m>w*.98){z*=w*.98/m;f()}x.fillStyle='#000';x.textAlign='center';x.textBaseline='alphabetic';x.fillText(text,X+w/2,Y+p.y*h)};
+const u8=b64=>Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+const slotFonts=()=>Promise.all([400,700].map(w=>document.fonts.load(`${w} 19px LF`,'कअ1A'))).catch(()=>{});
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?c>>>1^0xEDB88320:c>>>1;t[i]=c}return(a,s,e)=>{let c=-1;for(let i=s;i<e;i++)c=c>>>8^t[(c^a[i])&255];return~c>>>0}})();
+const filled=async(y,ext)=>{const a=u8(y[ext==='pdf'?'p':'x']);if(!y.s||!y.F.some(f=>vals[f[0]]))return a;
+  if(ext==='pdf'){await slotFonts();for(const p of y.s){const t=written(y,p.k);if(!t)continue;const c=E('canvas',{width:p.w,height:p.h}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,p.w,p.h);stamp(x,p,t,0,0,p.w,p.h);
+      const q=x.getImageData(0,0,p.w,p.h).data,n=p.w/8;for(let i=0;i<n*p.h;i++){let b=0;for(let k=0;k<8;k++)b=b<<1|(q[(i*8+k)*4]>140?1:0);a[p.o+i]=b}}}
+  else{const enc=new TextEncoder();for(const S of y.X){for(const [o,n,tp] of S.r){const b=enc.encode(tp.map(v=>typeof v==='string'?v:written(y,v[0])||v[1]).join(''));if(b.length>n)throw 0;a.fill(32,S.o+o,S.o+o+n);a.set(b,S.o+o)}
+      const c=CRC(a,S.o,S.o+S.n);for(const at of S.c)for(let i=0;i<4;i++)a[at+i]=c>>>i*8&255}}
+  return a};
+const picture=async(y,i)=>{const b=blob(y.v[i],'webp'),P=(y.s||[]).filter(p=>p.g===i&&vals[p.k]);if(!P.length)return b;await slotFonts();
+  const m=await createImageBitmap(b),c=E('canvas',{width:m.width,height:m.height}),x=c.getContext('2d');x.drawImage(m,0,0);
+  for(const p of P){const X=p.r[0]*m.width,Y=p.r[1]*m.height,w=(p.r[2]-p.r[0])*m.width,h=(p.r[3]-p.r[1])*m.height,q=x.getImageData(Math.floor(X+w/2),Math.floor(Y+h*.12),1,1).data;x.fillStyle=`rgb(${q[0]},${q[1]},${q[2]})`;x.fillRect(X,Y+h*.1,w,h*.82);stamp(x,p,written(y,p.k),X,Y,w,h)}
+  return new Promise(z=>c.toBlob(z,'image/png'))};
 const btn=(id,f,ext,t,ky)=>{
   const a=E('button',{type:'button',className:'dl '+(ext==='pdf'?'p':'x'),type:'button'},ext==='pdf'?'Download PDF':'Download Excel');
   a.setAttribute('aria-label',`${t}, ${a.textContent}`);
   a.onclick=async()=>{
     if(a.getAttribute('aria-busy'))return;a.setAttribute('aria-busy','true');
     let filename=`${f}.${ext}`;
-    try{const y=ky&&await pack(`y/${year}-${ky}`);if(y)filename=`${y.n}.${ext}`;const data=blob(y?y[ext==='pdf'?'p':'x']:(await pack('f-'+id))[filename],ext);
+    try{const y=ky&&await pack(`y/${year}-${ky}`);let data;if(y){const tail=(y.F||[]).slice(0,1).map(q=>q[1]==='d'?written(y,q[0]).replace(/\//g,'-'):vals[q[0]]?MON.e[vals[q[0]]-1]:'').filter(Boolean);filename=`${[y.n,...tail].join('_')}.${ext}`;data=new Blob([await filled(y,ext)],{type:MIME[ext]})}else data=blob((await pack('f-'+id))[filename],ext);
       await give(filename,data)}
     catch(_){say('Download failed. Please try again.')}
     a.removeAttribute('aria-busy')};
   return a};
 let shown='';
-const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(ky&&!keep)year=yearNow(ky);const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky?`${t} (${badge(ky,now)})`:t;
-  $('dy').hidden=!ky;if(ky){$('dy').firstElementChild.textContent=ky[1]!=='_'||ky[0]==='s'?'Session':'Year';$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(ky[0]==='c'?String(Y0+i):ky[1]==='_'&&exam(ky,Y0+i)?'Exam '+exam(ky,Y0+i):sess(ky,Y0+i)+(exam(ky,Y0+i)?` (Exam ${exam(ky,Y0+i)})`:''),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;open(id,it,true)}}
+const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(!keep)vals={};if(ky&&!keep)year=yearNow(ky);const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky&&badge(ky,now)?`${t} (${badge(ky,now)})`:t;
+  $('dy').hidden=!ky;if(!keep)$('yf').replaceChildren();if(ky){$('yb').hidden=ky[0]==='n';$('yl').textContent=ky[1]!=='_'||ky[0]==='s'?'Session':'Year';$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(ky[0]==='c'?String(Y0+i):ky[1]==='_'&&exam(ky,Y0+i)?'Exam '+exam(ky,Y0+i):sess(ky,Y0+i)+(exam(ky,Y0+i)?` (Exam ${exam(ky,Y0+i)})`:''),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;if(ky[0]==='c')for(const k in vals)if(/^\d{4}-/.test(vals[k]))vals[k]=year+vals[k].slice(4).replace('-02-29','-02-28');open(id,it,true)}}
   $('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t,ky),btn(id,f,'pdf',t,ky));if(!d.open)d.showModal();$('dp').scrollTop=0;
-  try{const p=ky?(await pack(`y/${now}-${ky}`)).v:(await pack('p-'+id))[f];if(shown===tag)$('dp').replaceChildren(...p.map((x,i)=>E('img',{src:URL.createObjectURL(blob(x,'webp')),alt:`${t}, page ${i+1}`})))}
+  try{const y=ky&&await pack(`y/${now}-${ky}`),p=y?y.v:(await pack('p-'+id))[f];if(shown!==tag)return;
+    if(y?.F)$('yf').replaceChildren(...y.F.map(([k,q,l])=>{const e=q==='d'?E('input',{type:'date'}):E('select',{},new Option('Blank',''),...MON.e.map((m,i)=>new Option(m,i+1)));e.value=vals[k]||'';
+      e.onchange=()=>{const v=e.value;if(v)vals[k]=v;else delete vals[k];const a=q==='d'&&v?+v.slice(0,4):0;if(ky[0]==='c'&&a!==year&&a>=Y0&&a<=Y1){year=a;open(id,it,true)}else redraw()};return E('label',{},E('span',{textContent:l}),e)}));
+    let turn=0;const redraw=async()=>{const n=++turn,B=await Promise.all(p.map((x,i)=>y?picture(y,i):blob(x,'webp')));if(n!==turn||shown!==tag)return;
+      const old=[...$('dp').querySelectorAll('img')];if(old.length===B.length&&old[0].dataset.t===tag)old.forEach((e,i)=>{URL.revokeObjectURL(e.src);e.src=URL.createObjectURL(B[i])});
+      else $('dp').replaceChildren(...B.map((b,i)=>{const e=E('img',{src:URL.createObjectURL(b),alt:`${t}, page ${i+1}`});e.dataset.t=tag;return e}))};await redraw()}
   catch(_){if(shown===tag)$('dp').firstChild.textContent='Page did not open. Close and try again.'}};
 const leave=()=>{if(opened){opened=false;history.back()}else location.hash=cat};
 $('dc').onclick=leave;d.addEventListener('click',e=>{if(e.target===d)leave()});d.addEventListener('cancel',e=>{e.preventDefault();leave()});
@@ -297,7 +321,7 @@ for(const [id,name,items,col] of DATA){
   const g=E('div',{className:'g'}),s=E('section',{},E('h2',{textContent:name}),g);s.dataset.id=id;s.style.setProperty('--c',col);
   for(const it of items){const [f,t,n,,,alt]=it,b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='form-'+it[3]}},thumb(it[3],it[4]),E('span',{},svg('view'),'View'));
     b.setAttribute('aria-label','View '+t);
-    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{},E('span',{},t,...(it[6]?[E('small',{className:'yb',textContent:badge(it[6],yearNow(it[6]))})]:[])))));c.onclick=e=>{if(!b.contains(e.target))b.click()};
+    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{},E('span',{},t,...(it[6]&&badge(it[6],0)?[E('small',{className:'yb',textContent:badge(it[6],yearNow(it[6]))})]:[])))));c.onclick=e=>{if(!b.contains(e.target))b.click()};
     {const [x,y]=BOX[cards.length%BOX.length];c.style.setProperty('--a',x);c.style.setProperty('--z',y)}c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
   if(id==='school'){ // CL writer: application letter and leave form, both filled live
     const p=DATA.flatMap(x=>x[2]).find(x=>x[0]==='Leave_Application_Prapatra'),b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='cl'}},thumb(p[3],p[4]),E('span',{},svg('view'),'Write'));b.setAttribute('aria-label','Write CL Application');
