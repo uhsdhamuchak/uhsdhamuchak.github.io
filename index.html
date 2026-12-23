@@ -27,16 +27,18 @@ body.lock{overflow:hidden}
 #gate[hidden]{display:none}
 .gb{width:min(560px,100%);padding:44px 26px 38px;background:#fff;color:#111a35;border-top:8px solid #ffd24a;border-radius:3px;box-shadow:0 30px 80px #000a}
 .gb p{margin:0;font-size:14px;font-weight:500;color:#1a3aa8}
+.gb .gg{font-size:17px;font-weight:600;color:#b0361a}
 .gb label{display:block;margin:10px 0 20px;font-size:clamp(25px,6.5vw,34px);line-height:1.25;font-weight:600}
 #u{width:100%;height:68px;border:2px solid #1a3aa8;border-radius:3px;background:#f4f6fd;color:#111a35;text-align:center;font-size:clamp(23px,6.6vw,32px);font-weight:500;letter-spacing:.1em}
 #u.bad{border-color:#b9282b;background:#fdebec;animation:sh .35s}
 #gm{min-height:24px;margin-top:12px!important;color:#b9282b!important}
 @keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
 </style>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gl"><div class="gb"><p>UHS DHAMUCHAK, RAJAULI, NAWADA (BIHAR)</p><label id="gl" for="u">Enter UDISE Code</label><input id="u" type="text" inputmode="numeric" autocomplete="off" maxlength="11" autofocus><p id="gm" role="alert"></p></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gl"><div class="gb"><p class="gg">शिक्षा विभाग, बिहार सरकार</p><p>UHS DHAMUCHAK, RAJAULI, NAWADA (BIHAR)</p><label id="gl" for="u">Enter UDISE Code</label><input id="u" type="text" inputmode="numeric" autocomplete="off" maxlength="11" autofocus><p id="gm" role="alert"></p></div></div>
 <div id="site" inert>
 <style>
 header{position:relative;color:#fff;background:radial-gradient(75% 90% at 50% 48%,#071033c9,#0a164a8a 70%,#0a164a70),url(img/school.jpg) 30% 52%/cover;padding:30px 0 104px;overflow:hidden}
+.gv{font-weight:600;font-size:18px;line-height:1.4;text-shadow:0 1px 8px #050b26}
 .br{font-weight:500;font-size:15px;color:#ffd24a}
 h1 span{color:#ffd24a;display:block}h1{text-shadow:0 2px 14px #050b26b0;margin:6px 0 0;font-weight:500;font-size:clamp(25px,4vw,38px);line-height:1.3;text-wrap:balance}
 .lead{text-wrap:balance;text-shadow:0 1px 8px #050b26;margin:8px auto 0;max-width:52ch;font-size:15px;color:#f0f4ff}
@@ -47,16 +49,17 @@ h1 span{color:#ffd24a;display:block}h1{text-shadow:0 2px 14px #050b26b0;margin:6
 @media(max-width:600px){header{padding:22px 0 92px}h1{margin-top:4px}}
 </style>
 <header><div class="w">
+<div class="gv">शिक्षा विभाग, बिहार सरकार</div>
 <div class="br">UHS DHAMUCHAK, RAJAULI, NAWADA (BIHAR)</div>
 <h1>School Blank Formats</h1>
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search" aria-label="Search formats" autocomplete="off"></div>
 </div></header>
 <style>
-.cats{position:relative;margin-top:-52px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--card);border-radius:3px;box-shadow:0 18px 50px #0a12301f;overflow:hidden}
-.cats button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 14px;border:0;border-bottom:2px solid transparent;background:none;font-size:13px;line-height:1.35;color:var(--mut);cursor:pointer}
-.cats svg{width:26px;height:26px;color:light-dark(var(--c,#2952e3),#fff)}
-.cats button:hover{background:var(--soft)}
-.cats button[aria-pressed=true]{color:var(--ink);font-weight:500;background:var(--soft);border-color:var(--c,#2952e3)}
+.cats{position:relative;margin-top:-52px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 6px 14px;border:0;border-radius:3px;background:var(--c,#28345f);font-size:13px;font-weight:500;line-height:1.35;color:#fff;box-shadow:0 6px 16px #0a123033;cursor:pointer;transition:filter .15s}
+.cats svg{width:26px;height:26px;color:#fff}
+.cats button:hover{filter:brightness(1.12)}
+.cats button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffd24a,0 6px 16px #0a123033}
 @media(max-width:760px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cats button{padding:14px 4px 10px;gap:6px}}
 </style>
 <div class="body"><div class="w"><div class="cats" id="tabs"></div></div>
@@ -66,20 +69,20 @@ main{padding-block:12px 56px}
 section{margin-top:36px}
 h2{margin:0 0 14px;padding:10px 16px;background:var(--c);color:#fff;font-size:17px;line-height:1.35;font-weight:500}
 .g{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.c{width:calc((100% - 64px)/5);display:flex;flex-direction:column;background:var(--card);border-radius:3px;box-shadow:0 1px 4px #0a123029;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.c{width:calc((100% - 64px)/5);display:flex;flex-direction:column;background:color-mix(in srgb,var(--k) 10%,var(--card));border:2px solid var(--k);border-radius:3px;box-shadow:0 2px 8px #0a123029;overflow:hidden;transition:box-shadow .2s,transform .2s}
 .c:hover{box-shadow:0 14px 34px #0a123024;transform:translateY(-3px)}
-.th{position:relative;border:0;padding:18px 0;background:var(--soft);cursor:pointer;display:grid;place-items:center}
+.th{position:relative;border:0;padding:18px 0;background:color-mix(in srgb,var(--k) 26%,var(--card));cursor:pointer;display:grid;place-items:center}
 .t{display:block;width:104px;height:147px;background:#fff url(img/thumbs.jpg) 0 0/1000% auto}.t.l{clip-path:inset(25% 0);transform:scale(1.42)}.sh{display:block;filter:blur(1.1px) drop-shadow(0 4px 9px #0a12303d);transition:filter .2s}.th:hover .sh{filter:blur(.4px) drop-shadow(0 4px 9px #0a12303d)}
-.th span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:3px;background:#2952e3;color:#fff;font-size:13.5px;font-weight:500;box-shadow:0 6px 18px #0a123059}.th span svg{width:16px;height:16px}
-.b{flex:1;padding:12px 10px 10px;display:flex;flex-direction:column}
-.b h3{margin:0;font-size:14.5px;line-height:1.4;font-weight:500;overflow-wrap:break-word}
-.a{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px}
+.th span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:3px;background:var(--k);color:#fff;font-size:13.5px;font-weight:500;box-shadow:0 6px 18px #0a123059}.th span svg{width:16px;height:16px}
+.b{flex:1;display:flex;flex-direction:column}
+.b h3{flex:1;display:grid;place-items:center;margin:0;padding:9px 8px;background:var(--k);color:#fff;font-size:14.5px;line-height:1.4;font-weight:500;overflow-wrap:break-word}
+.a{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
 .dl{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:0;border-radius:3px;font-weight:500;font-size:13.5px;cursor:pointer;transition:filter .15s}
 .dl svg{width:15px;height:15px;flex:none}.dl:hover{filter:brightness(.95)}
 .dl.x{background:#17733f;color:#fff}.dl.p{background:#b9282b;color:#fff}.dl[aria-busy=true]{opacity:.5}
 #none{padding:48px 0}
 @media(max-width:1000px){.c{width:calc((100% - 32px)/3)}}
-@media(max-width:640px){section{margin-top:28px}h2{margin-bottom:10px;font-size:16px}.g{gap:8px}.c{width:calc((100% - 8px)/2)!important}.c{width:calc((100% - 12px)/2)}.b{padding:10px 8px 8px}.a{gap:6px}.dl svg{display:none}}
+@media(max-width:640px){section{margin-top:28px}h2{margin-bottom:10px;font-size:16px}.g{gap:8px}.c{width:calc((100% - 8px)/2)!important}.c{width:calc((100% - 12px)/2)}.a{gap:6px;padding:8px}.dl svg{display:none}}
 </style>
 <main class="w"><div id="list"></div><p id="none" hidden>No format found. Try a short word like "leave" or "admission".</p></main></div>
 <style>
@@ -95,7 +98,7 @@ dialog::backdrop{background:#050a1ecc}
 .df{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
 #msg{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20;background:#0a1230;color:#fff;border:1px solid #ffffff33;border-radius:3px;padding:9px 18px;width:max-content;max-width:92vw}
 </style>
-<footer><p class="pr">Presented by UHS DHAMUCHAK</p><p>RAJAULI, NAWADA (BIHAR)</p><p class="cr">Website Created &amp; Managed by: Ankush Sir</p></footer>
+<footer><p class="pr">Presented by UHS DHAMUCHAK</p><p>RAJAULI, NAWADA (BIHAR)</p><p>Education Department, Govt. of Bihar</p><p class="cr">Website Created &amp; Managed by: Ankush Sir</p></footer>
 <dialog id="d" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button id="dc" type="button">Close</button></div><div class="pg" id="dp"></div><div class="df" id="df"></div></dialog>
 <div id="msg" role="status" hidden></div>
 </div>
@@ -186,13 +189,13 @@ const open=async(id,[f,t])=>{shown=f;$('dt').textContent=t;$('dp').replaceChildr
 const leave=()=>{if(opened){opened=false;history.back()}else location.hash=cat};
 $('dc').onclick=leave;d.addEventListener('click',e=>{if(e.target===d)leave()});d.addEventListener('cancel',e=>{e.preventDefault();leave()});
 const N=53,thumb=(i,land)=>{const e=E('i',{className:land?'t l':'t'});e.style.backgroundPosition=`${i%10/9*100}% ${Math.floor(i/10)/(Math.ceil(N/10)-1)*100}%`;return E('i',{className:'sh'},e)};
-const cards=[];
+const cards=[],BOX=['#1d4fd8','#c2410c','#0b7a6b','#b81f6a','#6d35c9','#a16207','#0f6f9c','#4d6b12','#a52a2a'];
 for(const [id,name,items,col] of DATA){
   const g=E('div',{className:'g'}),s=E('section',{},E('h2',{textContent:name}),g);s.dataset.id=id;s.style.setProperty('--c',col);
   for(const it of items){const [f,t,n,,,alt]=it,b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='form-'+it[3]}},thumb(it[3],it[4]),E('span',{},svg('view'),'View'));
     b.setAttribute('aria-label','View '+t);
     const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{textContent:t}),E('div',{className:'a'},btn(id,f,'xlsx',t),btn(id,f,'pdf',t))));
-    c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
+    c.style.setProperty('--k',BOX[cards.length%BOX.length]);c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
   $('list').append(s)}
 const draw=()=>{const w=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean);let any=false;
   for(const s of $('list').children){let v=false;for(const c of s.querySelectorAll('.c')){const ok=(cat==='all'||cat===s.dataset.id)&&w.every(x=>c.dataset.k.includes(x));c.hidden=!ok;c.style.display=ok?'':'none';v||=ok}s.hidden=!v;any||=v}
