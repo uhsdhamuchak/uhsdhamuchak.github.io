@@ -342,7 +342,7 @@ const route=()=>{if(locked)return;const h=location.hash.slice(1),m=/^form-(\d+)$
   if(h==='cl'||h==='leave')return void openCL(h==='cl');
   opened=false;const was=d.open||W.open;if(d.open)d.close();if(W.open)W.close();
   const id=DATA.some(x=>x[0]===h)?h:'all';if(was&&id===cat)return;
-  setCat(id);if(moved&&id!=='all')$('tabs').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});moved=false};
+  setCat(id);if(moved)([...$('list').children].find(x=>!x.hidden)||$('none')).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});moved=false};
 addEventListener('hashchange',route);
 
 /* ---- Live CL application. Everything stays on the phone; nothing is sent anywhere. ---- */
