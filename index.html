@@ -317,6 +317,7 @@ const btn=(id,f,ext,t,ky)=>{
   return a};
 let shown='';
 const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(!keep)vals={};if(ky&&!keep)year=yearNow(ky);const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky&&badge(ky,now)?`${t} (${badge(ky,now)})`:t;
+  {let x=$('dd');if(!x){x=E('p',{id:'dd'});x.style.cssText='margin:0;padding:10px 14px;text-align:center;font-weight:600;background:#fff;color:#14205c';$('dp').before(x)}x.textContent=f==='Shikshak_Praman_Patra_Vivaran'?'शिक्षकों द्वारा भरा जाने वाला प्रपत्र (2027)':'';x.hidden=!x.textContent}
   $('dy').hidden=!ky;if(!keep)$('yf').replaceChildren();if(ky){$('yb').hidden=ky[0]==='n';$('yl').textContent=ky[1]!=='_'||ky[0]==='s'?'Session':'Year';$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(/^[cy]_/.test(ky)?String(Y0+i):ky[1]==='_'&&exam(ky,Y0+i)?'Exam '+exam(ky,Y0+i):sess(ky,Y0+i)+(exam(ky,Y0+i)?` (Exam ${exam(ky,Y0+i)})`:''),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;if(ky[0]==='c')for(const k in vals)if(/^\d{4}-/.test(vals[k]))vals[k]=year+vals[k].slice(4).replace('-02-29','-02-28');open(id,it,true)}}
   $('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t,ky),btn(id,f,'pdf',t,ky));if(!d.open)d.showModal();$('dp').scrollTop=0;
   try{const y=ky&&await pack(`y/${now}-${ky}`),p=y?y.v:(await pack('p-'+id))[f];if(shown!==tag)return;
@@ -334,8 +335,7 @@ for(const [id,name,items,col] of DATA){
   const g=E('div',{className:'g'}),s=E('section',{},E('h2',{textContent:name}),g);s.dataset.id=id;s.style.setProperty('--c',col);
   for(const it of items){const [f,t,n,,,alt]=it,b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='form-'+it[3]}},thumb(it[3],it[4]),E('span',{},svg('view'),'View'));
     b.setAttribute('aria-label','View '+t);
-    const sub=f==='Shikshak_Praman_Patra_Vivaran'?E('small',{textContent:'शिक्षकों द्वारा भरा जाने वाला (2027)'}):null;if(sub)sub.style.cssText='display:block;font-size:12px;font-weight:500;margin-top:3px';
-    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{},E('span',{},t,...(it[6]&&badge(it[6],0)?[E('small',{className:'yb',textContent:badge(it[6],yearNow(it[6]))})]:[])),...(sub?[sub]:[]))));c.onclick=e=>{if(!b.contains(e.target))b.click()};
+    const c=E('article',{className:'c'},b,E('div',{className:'b'},E('h3',{},E('span',{},t,...(it[6]&&badge(it[6],0)?[E('small',{className:'yb',textContent:badge(it[6],yearNow(it[6]))})]:[])))));c.onclick=e=>{if(!b.contains(e.target))b.click()};
     {const [x,y]=BOX[cards.length%BOX.length];c.style.setProperty('--a',x);c.style.setProperty('--z',y)}c.dataset.k=(f.replace(/[_-]/g,' ')+' '+f+' '+t+' '+n+' '+alt+' '+name).toLowerCase();g.append(c);cards.push(c)}
   if(id==='school'){ // CL writer: application letter and leave form, both filled live
     const p=DATA.flatMap(x=>x[2]).find(x=>x[0]==='Leave_Application_Prapatra'),b=E('button',{className:'th',type:'button',onclick:()=>{opened=true;location.hash='cl'}},thumb(p[3],p[4]),E('span',{},svg('view'),'Write'));b.setAttribute('aria-label','Write CL Application');
