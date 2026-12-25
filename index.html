@@ -269,7 +269,7 @@ const ICON={all:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',absent:'M4 
 const svg=n=>{const t=document.createElement('template');t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;return t.content.firstChild};
 const $=i=>document.getElementById(i),E=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 let locked=true,cat='all',saver=null,timer,opened=false,moved=false;
-const say=t=>{const m=$('msg');m.textContent=t;(d.open?d:W.open?W:document.body).append(m);m.hidden=false;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,4000)};
+const say=t=>{const m=$('msg');m.textContent=t;($('al')?.open?$('al'):d.open?d:W.open?W:document.body).append(m);m.hidden=false;clearTimeout(timer);timer=setTimeout(()=>m.hidden=true,4000)};
 const d=$('d'),W=$('w');
 if(window.claude?.use)window.claude.use('downloads').then(s=>saver=s).catch(()=>{});
 // Forms live in data/f-<section>.json and page previews in data/p-<section>.json, as base64 keyed by file name.
@@ -318,6 +318,7 @@ const btn=(id,f,ext,t,ky)=>{
 let shown='';
 const open=async(id,it,keep)=>{const f=it[0],ky=it[6],t=it[1];if(!keep)vals={};if(ky&&!keep)year=yearNow(ky);const now=year,tag=f+(ky?now:'');shown=tag;$('dt').textContent=ky&&badge(ky,now)?`${t} (${badge(ky,now)})`:t;
   {let x=$('dd');if(!x){x=E('p',{id:'dd'});x.style.cssText='margin:0;padding:10px 14px;text-align:center;font-weight:600;background:#fff;color:#14205c';$('dp').before(x)}x.textContent=f==='Shikshak_Praman_Patra_Vivaran'?'शिक्षकों द्वारा भरा जाने वाला प्रपत्र (2027)':'';x.hidden=!x.textContent}
+  {let b=$('fo');if(!b){b=E('button',{id:'fo',type:'button',textContent:'✍ यहीं भरें और PDF बनाएँ (Fill Online)',onclick:()=>{opened=true;location.hash='al'}});b.style.cssText='display:block;width:calc(100% - 28px);margin:10px 14px;min-height:48px;border:0;border-radius:3px;background:linear-gradient(100deg,#8a1150,#1d4fd8);color:#fff;font-weight:600;font-size:15px;cursor:pointer';$('dp').before(b)}b.hidden=f!=='Assets_and_Liabilities_Declaration'}
   $('dy').hidden=!ky;if(!keep)$('yf').replaceChildren();if(ky){$('yb').hidden=ky[0]==='n';$('yl').textContent=ky[1]!=='_'||ky[0]==='s'?'Session':'Year';$('ys').replaceChildren(...Array.from({length:Y1-Y0+1},(_,i)=>new Option(/^[cy]_/.test(ky)?String(Y0+i):ky[1]==='_'&&exam(ky,Y0+i)?'Exam '+exam(ky,Y0+i):sess(ky,Y0+i)+(exam(ky,Y0+i)?` (Exam ${exam(ky,Y0+i)})`:''),Y0+i)));$('ys').value=now;$('ys').onchange=()=>{year=+$('ys').value;if(ky[0]==='c')for(const k in vals)if(/^\d{4}-/.test(vals[k]))vals[k]=year+vals[k].slice(4).replace('-02-29','-02-28');open(id,it,true)}}
   $('dp').replaceChildren(E('p',{className:'ld',textContent:'Loading...'}));$('df').replaceChildren(btn(id,f,'xlsx',t,ky),btn(id,f,'pdf',t,ky));if(!d.open)d.showModal();$('dp').scrollTop=0;
   try{const y=ky&&await pack(`y/${now}-${ky}`),p=y?y.v:(await pack('p-'+id))[f];if(shown!==tag)return;
@@ -349,12 +350,15 @@ for(const [id,name,,col] of [['all','All Formats'],...DATA]){
   b.dataset.id=id;if(col)b.style.setProperty('--c',col);b.setAttribute('aria-pressed',id==='all');$('tabs').append(b)}
 const setCat=id=>{cat=id;for(const y of $('tabs').children)y.setAttribute('aria-pressed',y.dataset.id===id);draw()};
 const route=()=>{if(locked)return;const h=location.hash.slice(1),m=/^form-(\d+)$/.exec(h);
+  if(h==='al'){if(d.open)d.close();if(W.open)W.close();return void openAL()}
+  window.AL&&AL.close();
   if(m){for(const [id,,items] of DATA)for(const it of items)if(it[3]===+m[1])return void open(id,it);return}
   if(h==='cl'||h==='leave')return void openCL(h==='cl');
   opened=false;const was=d.open||W.open;if(d.open)d.close();if(W.open)W.close();
   const id=DATA.some(x=>x[0]===h)?h:'all';if(was&&id===cat)return;
   setCat(id);if(moved)([...$('list').children].find(x=>!x.hidden)||$('none')).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});moved=false};
 addEventListener('hashchange',route);
+const openAL=()=>{if(window.AL)return AL.open();if(openAL.wait)return;openAL.wait=true;window.APP={E,STAFF,say,give,leave,tick};document.head.append(E('script',{src:'al.js',onload:()=>{openAL.wait=false;if(location.hash==='#al'&&!locked)AL.open()},onerror:()=>{openAL.wait=false;say('Form did not load. Check internet and try again.')}}))};
 
 /* ---- Live CL application. Everything stays on the phone; nothing is sent anywhere. ---- */
 /* ---------- English letters -> Hindi (phonetic) ---------- */
@@ -552,7 +556,7 @@ const IDLE=30*60*1000;let last=Date.now(),saved=0;
 const seen=()=>{try{return +localStorage.getItem('uhs_seen')||0}catch(_){return 0}},keepSeen=v=>{saved=v;try{v?localStorage.setItem('uhs_seen',v):localStorage.removeItem('uhs_seen')}catch(_){}};
 const touch=()=>{last=Date.now();if(last-saved>4000)keepSeen(last);tick()};
 const tick=()=>{const t=Math.min(IDLE,Math.max(0,IDLE-(Date.now()-last))),m=Math.ceil(t/1000);for(const e of document.querySelectorAll('.tm')){e.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;e.classList.toggle('lo',m<=60)}};
-const lock=()=>{locked=true;keepSeen(0);if(d.open)d.close();if(W.open)W.close();$('gate').hidden=false;$('site').inert=true;document.body.classList.add('lock');u.value='';u.classList.remove('bad');$('gm').textContent='Site locked. Enter UDISE Code again.';u.focus()};
+const lock=()=>{locked=true;keepSeen(0);window.AL&&AL.close();if(d.open)d.close();if(W.open)W.close();$('gate').hidden=false;$('site').inert=true;document.body.classList.add('lock');u.value='';u.classList.remove('bad');$('gm').textContent='Site locked. Enter UDISE Code again.';u.focus()};
 const check=()=>{if(locked)return;last=Math.max(last,Math.min(Date.now(),seen()));if(Date.now()-last>=IDLE)lock();else tick()};
 for(const e of ['pointerdown','keydown','wheel','touchmove','scroll'])addEventListener(e,()=>{check();if(!locked)touch()},{capture:true,passive:true});
 setInterval(check,1000);addEventListener('visibilitychange',check);addEventListener('focus',check);
